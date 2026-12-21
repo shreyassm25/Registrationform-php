@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tech Fest Registration | PESITM</title>
+<title>Registration Form | PESITM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -11,7 +11,7 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <h1>Tech Fest Registration</h1>
+  <h1>Student Registration Form</h1>
   <p>PES Institute of Technology and Management, Shivamogga. Department of Computer Science and Engineering</p>
 </div></header>
 
@@ -73,9 +73,12 @@
         <label for="branch">Branch</label>
         <select id="branch" name="branch">
           <option value="">Select branch</option>
-          <option>Computer Science and Engineering</option>
-          <option>Information Science and Engineering</option>
-          <option>Electronics and Communication Engineering</option>
+          <option>Computer Science &amp; Engineering</option>
+          <option>Information Science &amp; Engineering</option>
+          <option>Computer Science Data Science</option>
+          <option>Computer Engineering</option>
+          <option>Computer Science Design</option>
+          <option>Electronics &amp; Communication</option>
           <option>Mechanical Engineering</option>
           <option>Civil Engineering</option>
         </select>
@@ -90,24 +93,6 @@
         </select>
         <p class="err"></p>
       </div>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Events</legend>
-    <span class="lab">Choose at least one event</span>
-    <div class="choices" id="eventGroup">
-      <label><input type="checkbox" name="events[]" value="Web Design Contest"> Web Design Contest</label>
-      <label><input type="checkbox" name="events[]" value="Coding Challenge"> Coding Challenge</label>
-      <label><input type="checkbox" name="events[]" value="Technical Quiz"> Technical Quiz</label>
-      <label><input type="checkbox" name="events[]" value="Paper Presentation"> Paper Presentation</label>
-      <label><input type="checkbox" name="events[]" value="Other"> Other</label>
-    </div>
-    <p class="err"></p>
-    <div id="otherBox" hidden>
-      <label for="other_event">Name the other event</label>
-      <input type="text" id="other_event" name="other_event" maxlength="60">
-      <p class="err"></p>
     </div>
   </fieldset>
 
