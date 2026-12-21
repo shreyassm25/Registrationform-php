@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Asia/Kolkata');
 // Server-side processing for the student registration form.
 // Re-validates every field (never trust browser-side checks) and shows the result.
 
