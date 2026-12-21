@@ -49,12 +49,6 @@ $(function () {
   // live character counter for the address
   $('#address').on('input', function () { $('#addrCount').text(this.value.length); });
 
-  // show the extra box only when "Other" event is ticked
-  $('input[name="events[]"][value="Other"]').on('change', function () {
-    $('#otherBox').prop('hidden', !this.checked);
-    if (!this.checked) { $('#other_event').val('').removeClass('bad').nextAll('.err').text(''); }
-  });
-
   // validate a field when the user leaves it
   $.each(rules, function (name) {
     $('[name="' + name + '"]').on('blur change', function () { checkField(name); });
@@ -63,7 +57,6 @@ $(function () {
   $('#resetBtn').on('click', function () {
     $('.err').text('');
     $('.bad').removeClass('bad');
-    $('#otherBox').prop('hidden', true);
     $('#addrCount').text(0);
   });
 
@@ -76,16 +69,6 @@ $(function () {
     var $gender = $('input[name="gender"]:checked');
     $('#genderGroup').next('.err').text($gender.length ? '' : 'Select your gender.');
     if (!$gender.length) { ok = false; firstBad = firstBad || $('#genderGroup input').first(); }
-
-    var $events = $('input[name="events[]"]:checked');
-    $('#eventGroup').next('.err').text($events.length ? '' : 'Choose at least one event.');
-    if (!$events.length) { ok = false; firstBad = firstBad || $('#eventGroup input').first(); }
-
-    var otherTicked = $('input[name="events[]"][value="Other"]').is(':checked');
-    if (otherTicked && $.trim($('#other_event').val()).length < 3) {
-      $('#other_event').addClass('bad').nextAll('.err').first().text('Name the other event (at least 3 characters).');
-      ok = false; firstBad = firstBad || $('#other_event');
-    }
 
     var $decl = $('input[name="declare"]');
     $('#declGroup').next('.err').text($decl.is(':checked') ? '' : 'Tick the declaration to continue.');
