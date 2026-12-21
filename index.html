@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Fest Registration | PESITM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Tech Fest Registration</h1>
+  <p>PES Institute of Technology and Management, Shivamogga. Department of Computer Science and Engineering</p>
+</div></header>
+
+<main><div class="wrap">
+<form class="app" id="regForm" action="process.php" method="post" novalidate>
+
+  <fieldset>
+    <legend>Personal details</legend>
+    <label for="fullname">Full name</label>
+    <input type="text" id="fullname" name="fullname" autocomplete="name">
+    <p class="err"></p>
+
+    <div class="row">
+      <div>
+        <label for="usn">USN <span class="hint">e.g. 4PM24CS144</span></label>
+        <input type="text" id="usn" name="usn" maxlength="10">
+        <p class="err"></p>
+      </div>
+      <div>
+        <label for="dob">Date of birth</label>
+        <input type="date" id="dob" name="dob">
+        <p class="err"></p>
+      </div>
+    </div>
+
+    <span class="lab">Gender</span>
+    <div class="choices" id="genderGroup">
+      <label><input type="radio" name="gender" value="Male"> Male</label>
+      <label><input type="radio" name="gender" value="Female"> Female</label>
+      <label><input type="radio" name="gender" value="Other"> Other</label>
+    </div>
+    <p class="err"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Contact details</legend>
+    <div class="row">
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email">
+        <p class="err"></p>
+      </div>
+      <div>
+        <label for="phone">Mobile number <span class="hint">10 digits</span></label>
+        <input type="tel" id="phone" name="phone" maxlength="10" inputmode="numeric" autocomplete="tel">
+        <p class="err"></p>
+      </div>
+    </div>
+    <label for="address">Address</label>
+    <textarea id="address" name="address" rows="3" maxlength="200"></textarea>
+    <div class="count"><span id="addrCount">0</span> / 200</div>
+    <p class="err"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Academic details</legend>
+    <div class="row">
+      <div>
+        <label for="branch">Branch</label>
+        <select id="branch" name="branch">
+          <option value="">Select branch</option>
+          <option>Computer Science and Engineering</option>
+          <option>Information Science and Engineering</option>
+          <option>Electronics and Communication Engineering</option>
+          <option>Mechanical Engineering</option>
+          <option>Civil Engineering</option>
+        </select>
+        <p class="err"></p>
+      </div>
+      <div>
+        <label for="semester">Semester</label>
+        <select id="semester" name="semester">
+          <option value="">Select semester</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+        <p class="err"></p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Events</legend>
+    <span class="lab">Choose at least one event</span>
+    <div class="choices" id="eventGroup">
+      <label><input type="checkbox" name="events[]" value="Web Design Contest"> Web Design Contest</label>
+      <label><input type="checkbox" name="events[]" value="Coding Challenge"> Coding Challenge</label>
+      <label><input type="checkbox" name="events[]" value="Technical Quiz"> Technical Quiz</label>
+      <label><input type="checkbox" name="events[]" value="Paper Presentation"> Paper Presentation</label>
+      <label><input type="checkbox" name="events[]" value="Other"> Other</label>
+    </div>
+    <p class="err"></p>
+    <div id="otherBox" hidden>
+      <label for="other_event">Name the other event</label>
+      <input type="text" id="other_event" name="other_event" maxlength="60">
+      <p class="err"></p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Declaration</legend>
+    <div class="choices" id="declGroup">
+      <label><input type="checkbox" name="declare" value="yes"> I confirm that the details given above are correct.</label>
+    </div>
+    <p class="err"></p>
+  </fieldset>
+
+  <div class="actions">
+    <button class="btn" type="submit">Submit registration</button>
+    <button class="btn ghost" type="reset" id="resetBtn">Clear form</button>
+  </div>
+</form>
+</div></main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/form.js"></script>
+</body>
+</html>
