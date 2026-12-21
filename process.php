@@ -1,5 +1,5 @@
 <?php
-// Server-side processing for the Tech Fest registration form.
+// Server-side processing for the student registration form.
 // Re-validates every field (never trust browser-side checks) and shows the result.
 
 function clean($value) {
@@ -23,13 +23,18 @@ $phone    = trim($_POST['phone'] ?? '');
 $address  = trim($_POST['address'] ?? '');
 $branch   = trim($_POST['branch'] ?? '');
 $semester = trim($_POST['semester'] ?? '');
-$events   = isset($_POST['events']) && is_array($_POST['events']) ? $_POST['events'] : [];
-$other    = trim($_POST['other_event'] ?? '');
 $declare  = $_POST['declare'] ?? '';
 
-$allowedEvents   = ['Web Design Contest', 'Coding Challenge', 'Technical Quiz', 'Paper Presentation', 'Other'];
-$allowedBranches = ['Computer Science and Engineering', 'Information Science and Engineering',
-                    'Electronics and Communication Engineering', 'Mechanical Engineering', 'Civil Engineering'];
+$allowedBranches = [
+    'Computer Science & Engineering',
+    'Information Science & Engineering',
+    'Computer Science Data Science',
+    'Computer Engineering',
+    'Computer Science Design',
+    'Electronics & Communication',
+    'Mechanical Engineering',
+    'Civil Engineering'
+];
 
 if ($isPost) {
     if (!preg_match("/^[A-Za-z][A-Za-z .'-]{2,59}$/", $fullname)) { $errors[] = 'Full name must be 3 to 60 letters.'; }
@@ -43,20 +48,17 @@ if ($isPost) {
     if ($len < 10 || $len > 200) { $errors[] = 'Address must be 10 to 200 characters.'; }
     if (!in_array($branch, $allowedBranches, true)) { $errors[] = 'Select a valid branch.'; }
     if (!in_array($semester, ['1','2','3','4','5','6','7','8'], true)) { $errors[] = 'Select a valid semester.'; }
-    $events = array_values(array_filter($events, function ($e) use ($allowedEvents) { return in_array($e, $allowedEvents, true); }));
-    if (count($events) === 0) { $errors[] = 'Choose at least one event.'; }
-    if (in_array('Other', $events, true) && mb_strlen($other) < 3) { $errors[] = 'Name the other event.'; }
     if ($declare !== 'yes') { $errors[] = 'The declaration must be ticked.'; }
 }
 
-$refId = 'TF' . date('ymd') . '-' . strtoupper(substr(md5($usn . microtime()), 0, 5));
+$refId = 'REG' . date('ymd') . '-' . strtoupper(substr(md5($usn . microtime()), 0, 5));
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?php echo (!$isPost || $errors) ? 'Check your details' : 'Registration received'; ?> | Tech Fest</title>
+<title><?php echo (!$isPost || $errors) ? 'Check your details' : 'Registration received'; ?> | Registration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -64,7 +66,7 @@ $refId = 'TF' . date('ymd') . '-' . strtoupper(substr(md5($usn . microtime()), 0
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <h1>Tech Fest Registration</h1>
+  <h1>Student Registration Form</h1>
   <p>PES Institute of Technology and Management, Shivamogga. Department of Computer Science and Engineering</p>
 </div></header>
 <main><div class="wrap"><div class="result">
@@ -93,11 +95,6 @@ $refId = 'TF' . date('ymd') . '-' . strtoupper(substr(md5($usn . microtime()), 0
     <tr><th>Address</th><td><?php echo nl2br(clean($address)); ?></td></tr>
     <tr><th>Branch</th><td><?php echo clean($branch); ?></td></tr>
     <tr><th>Semester</th><td><?php echo clean($semester); ?></td></tr>
-    <tr><th>Events</th><td><?php
-        $names = array_map(function ($e) use ($other) {
-            return ($e === 'Other') ? 'Other: ' . $other : $e;
-        }, $events);
-        echo clean(implode(', ', $names)); ?></td></tr>
     <tr><th>Submitted on</th><td><?php echo clean(date('d M Y, h:i A')); ?></td></tr>
   </table>
   <div class="actions">
